@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /unmei-yousei/
+
+Sitemap: https://helena92-kr.github.io/unmei-yousei/sitemap.xml

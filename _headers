@@ -1,0 +1,21 @@
+/assets/fairies/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fairies-classic/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fairies-male/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fairies-male-classic/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/originals/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=86400
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/og/*
+  Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
