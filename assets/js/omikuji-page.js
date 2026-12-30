@@ -82,6 +82,24 @@ function draw(reason) {
   card.classList.add("is-drawing");
 
   if (reason === "birth") showToast("生年月日から日干を調べました");
+  syncLangLinks();
+}
+
+// 言語スイッチャー: 同じ日付・日干のまま他言語の /omikuji/ へ移動できるようクエリを引き継ぐ
+function syncLangLinks() {
+  try {
+    const qs = location.search;
+    if (!qs) return;
+    document.querySelectorAll(".lang-menu a").forEach((a) => {
+      const u = new URL(a.href, location.href);
+      if (/\/omikuji\/$/.test(u.pathname)) {
+        u.search = qs;
+        a.href = u.href;
+      }
+    });
+  } catch {
+    // URL 更新に失敗しても表示は続ける
+  }
 }
 
 function init() {

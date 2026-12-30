@@ -96,3 +96,12 @@
 - 四柱推命の年柱は節入り（立春）基準。当サイトは立春を2月4日ごろとして近似計算している。2027年の立春は2月4日10:46ごろで、1月1日〜2月3日生まれの年柱は前年（丙午）。
 - 計算基準: 2024-01-01 = 甲子日、月柱は12節気の近似開始日。
 - 妖精の名前・物語・画像は四柱推命をもとにした創作（画像はAI生成）。
+
+## 多言語版（한국어 / English / 繁體中文）
+
+同じ計算ロジック（saju.js）・同じ画像を使い、言語ごとのページを /ko/・/en/・/zh-tw/ に用意している。日本語ルート（/）はそのまま。
+
+- 한국어「운명 요정들」: https://helena92-kr.github.io/unmei-yousei/ko/ ・ https://helena92-kr.github.io/unmei-yousei/ko/omikuji/ ・ https://helena92-kr.github.io/unmei-yousei/ko/unsei/2027/ ・ https://helena92-kr.github.io/unmei-yousei/ko/fairies/ ・ https://helena92-kr.github.io/unmei-yousei/ko/faq/ ・ https://helena92-kr.github.io/unmei-yousei/ko/privacy/ ・ https://helena92-kr.github.io/unmei-yousei/ko/about/
+- English "Fate Fairies": https://helena92-kr.github.io/unmei-yousei/en/ ・ https://helena92-kr.github.io/unmei-yousei/en/omikuji/ ・ https://helena92-kr.github.io/unmei-yousei/en/unsei/2027/ ・ https://helena92-kr.github.io/unmei-yousei/en/fairies/ ・ https://helena92-kr.github.io/unmei-yousei/en/faq/ ・ https://helena92-kr.github.io/unmei-yousei/en/privacy/ ・ https://helena92-kr.github.io/unmei-yousei/en/about/
+- 繁體中文「命運精靈」: https://helena92-kr.github.io/unmei-yousei/zh-tw/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/omikuji/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/unsei/2027/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/fairies/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/faq/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/privacy/ ・ https://helena92-kr.github.io/unmei-yousei/zh-tw/about/
+- 各言語ページの <head> には hreflang（ja / ko / en / zh-Hant / x-default）の alternate を出力している。
