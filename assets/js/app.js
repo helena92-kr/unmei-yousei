@@ -220,6 +220,13 @@ function renderResult() {
   $("#result-oneline").textContent = `「${stem.oneLine}」`;
   $("#result-wareki").textContent = `${state.result.year}年${state.result.month}月${state.result.day}日`;
 
+  // 日干タイプカードの代表妖精（十干10種）
+  const stemImg = $("#result-stem-img");
+  if (stemImg) {
+    stemImg.src = `${BASE_PATH}/assets/remake/${stem.code}.webp`;
+    stemImg.alt = stem.title;
+  }
+
   // 二つの姿のサムネイル
   $$("[data-variant-thumb]").forEach((thumb) => {
     const v = thumb.dataset.variantThumb;

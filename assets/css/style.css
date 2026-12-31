@@ -2681,3 +2681,130 @@ html[lang="en"] .omi-seal span {
   white-space: normal;
   text-align: center;
 }
+
+/* ---------- 十干10種の代表妖精（remake 2026-12-31） ---------- */
+
+.rep-grid {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.rep-card {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 14px 28px -20px rgba(15, 34, 71, 0.55);
+  text-align: center;
+}
+
+.rep-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #f2ece2;
+}
+
+.rep-card-text {
+  padding: 8px 8px 12px;
+}
+
+.rep-tag {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--gold-ink);
+  letter-spacing: 0.02em;
+}
+
+.rep-name {
+  margin: 3px 0 0;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 2027年運勢: 日干ブロックの代表妖精 */
+
+.unsei-block-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.unsei-head-text {
+  min-width: 0;
+}
+
+.unsei-stem-img {
+  width: 84px;
+  height: 105px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #f2ece2;
+  box-shadow: 0 10px 20px -14px rgba(15, 34, 71, 0.55);
+}
+
+/* 診断結果: あなたの日干タイプカードの代表妖精 */
+
+.type-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.type-text {
+  min-width: 0;
+}
+
+.type-stem-img {
+  width: 92px;
+  height: 115px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #f2ece2;
+  box-shadow: 0 12px 22px -14px rgba(15, 34, 71, 0.5);
+}
+
+@media (max-width: 760px) {
+  .rep-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .rep-name {
+    font-size: 13px;
+  }
+
+  .unsei-block-head {
+    gap: 12px;
+  }
+
+  .unsei-stem-img {
+    width: 68px;
+    height: 85px;
+    border-radius: 12px;
+  }
+
+  .type-stem-img {
+    width: 72px;
+    height: 90px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .rep-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

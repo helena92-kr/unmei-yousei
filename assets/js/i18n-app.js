@@ -175,6 +175,12 @@ function renderResult() {
   });
   $("#result-typedesc").textContent = stem.desc;
   $("#result-oneline").textContent = fmt(STR.quote_fmt, { text: stem.one_line });
+  // 日干タイプカードの代表妖精（十干10種）
+  const stemImg = $("#result-stem-img");
+  if (stemImg) {
+    stemImg.src = sitePath(`/assets/remake/${stem.code}.webp`);
+    stemImg.alt = stem.title;
+  }
   if (dateLabel) {
     $("#result-wareki").textContent = dateLabel;
     $("#result-lead-rest").textContent = STR.result_lead_rest;
