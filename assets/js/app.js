@@ -143,6 +143,10 @@ function showResultView() {
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   const heading = $("#result-heading");
+  if (heading && typeof heading.scrollIntoView === "function") {
+    // 固定ヘッダーにタイトルが隠れない位置までスクロールする（html の scroll-padding-top を考慮）
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }
   if (heading && typeof heading.focus === "function") heading.focus({ preventScroll: true });
 }
 
@@ -172,13 +176,26 @@ function updateShare() {
   $("#copy-link").dataset.url = currentShareUrl();
 }
 
+// 画像は読み込み完了してから表示する（前の結果や既定画像が一瞬見えるのを防ぐ）
+function setImageWhenLoaded(img, url, alt) {
+  if (!img) return;
+  img.hidden = true;
+  img.onload = () => {
+    img.hidden = false;
+  };
+  img.onerror = () => {
+    img.hidden = false;
+  };
+  img.src = url;
+  if (alt !== undefined) img.alt = alt;
+}
+
 function updateVariant() {
   const { saju } = state.result;
   const variant = state.variant;
   const url = fairyImageUrl(state.gender, saju.dayStem, saju.lackElement, variant);
   const img = $("#result-img");
-  img.src = url;
-  img.alt = `${state.result.name}の妖精（${GENDER_LABEL[state.gender]}・${VARIANT_LABEL[variant]}）`;
+  setImageWhenLoaded(img, url, `${state.result.name}の妖精（${GENDER_LABEL[state.gender]}・${VARIANT_LABEL[variant]}）`);
   $("#result-gender-label").textContent = `${GENDER_LABEL[state.gender]} ・ ${VARIANT_LABEL[variant]}`;
   $$("[data-variant]").forEach((btn) => {
     const active = btn.dataset.variant === variant;
@@ -222,11 +239,7 @@ function renderResult() {
   $("#result-wareki").textContent = `${state.result.year}年${state.result.month}月${state.result.day}日`;
 
   // 日干タイプカードの代表妖精（十干10種）
-  const stemImg = $("#result-stem-img");
-  if (stemImg) {
-    stemImg.src = `${BASE_PATH}/assets/remake/${stem.code}.webp`;
-    stemImg.alt = stem.title;
-  }
+  setImageWhenLoaded($("#result-stem-img"), `${BASE_PATH}/assets/remake/${stem.code}.webp`, stem.title);
 
   // 無料スマホ壁紙（日干の妖精の壁紙カード）
   updateWallpaperCard($("#wallpaper-card"), { code: stem.code, char: saju.dayStem, reading: stem.kana });

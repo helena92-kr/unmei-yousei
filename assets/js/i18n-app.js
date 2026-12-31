@@ -90,6 +90,10 @@ function showResultView(push = true) {
   }
   window.scrollTo({ top: 0, behavior: "instant" });
   const heading = $("#result-heading");
+  if (heading && typeof heading.scrollIntoView === "function") {
+    // 固定ヘッダーにタイトルが隠れない位置までスクロールする（html の scroll-padding-top を考慮）
+    heading.scrollIntoView({ block: "start", behavior: "instant" });
+  }
   if (heading && typeof heading.focus === "function") heading.focus({ preventScroll: true });
 }
 
@@ -119,13 +123,26 @@ function updateShare() {
   $("#copy-link").dataset.url = currentShareUrl();
 }
 
+// 画像は読み込み完了してから表示する（前の結果や既定画像が一瞬見えるのを防ぐ）
+function setImageWhenLoaded(img, url, alt) {
+  if (!img) return;
+  img.hidden = true;
+  img.onload = () => {
+    img.hidden = false;
+  };
+  img.onerror = () => {
+    img.hidden = false;
+  };
+  img.src = url;
+  if (alt !== undefined) img.alt = alt;
+}
+
 function updateVariant() {
   const { saju } = state.result;
   const variant = state.variant;
   const url = fairyImageUrl(L, state.gender, saju.dayStem, saju.lackElement, variant);
   const img = $("#result-img");
-  img.src = url;
-  img.alt = `${state.result.name} ・ ${STR["gender_" + state.gender]} ・ ${STR["variant_" + variant]}`;
+  setImageWhenLoaded(img, url, `${state.result.name} ・ ${STR["gender_" + state.gender]} ・ ${STR["variant_" + variant]}`);
   $("#result-gender-label").textContent = `${STR["gender_" + state.gender]} ・ ${STR["variant_" + variant]}`;
   $$("[data-variant]").forEach((btn) => {
     const active = btn.dataset.variant === variant;
@@ -177,11 +194,7 @@ function renderResult() {
   $("#result-typedesc").textContent = stem.desc;
   $("#result-oneline").textContent = fmt(STR.quote_fmt, { text: stem.one_line });
   // 日干タイプカードの代表妖精（十干10種）
-  const stemImg = $("#result-stem-img");
-  if (stemImg) {
-    stemImg.src = sitePath(`/assets/remake/${stem.code}.webp`);
-    stemImg.alt = stem.title;
-  }
+  setImageWhenLoaded($("#result-stem-img"), sitePath(`/assets/remake/${stem.code}.webp`), stem.title);
   // 無料スマホ壁紙（日干の妖精の壁紙カード）
   updateWallpaperCard($("#wallpaper-card"), { code: stem.code, char: stem.char, reading: stem.reading });
   if (dateLabel) {
@@ -203,6 +216,27 @@ function renderResult() {
   updateVariant();
 }
 
+// 韓国語は対応端末なら Web Share API（ファイル添付）を使う。未対応なら従来のPNGダウンロードへ。
+async function shareCanvasIfSupported(canvas, filename, title) {
+  if (L.LANG !== "ko") return "unsupported";
+  if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof File !== "function") {
+    return "unsupported";
+  }
+  try {
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) return "unsupported";
+    const file = new File([blob], filename, { type: "image/png" });
+    if (typeof navigator.canShare === "function" && !navigator.canShare({ files: [file] })) {
+      return "unsupported";
+    }
+    await navigator.share({ files: [file], title, text: currentShareText() });
+    return "shared";
+  } catch (err) {
+    if (err && err.name === "AbortError") return "cancelled";
+    return "unsupported";
+  }
+}
+
 async function handleSaveCard() {
   if (!state.result) return;
   const { saju, name } = state.result;
@@ -218,6 +252,14 @@ async function handleSaveCard() {
       variant: state.variant,
     });
     const filename = fmt(STR.card_filename_fmt, { name, variant: STR["variant_" + state.variant] });
+    const shared = await shareCanvasIfSupported(canvas, filename, name);
+    if (shared === "shared") {
+      state.saved = true;
+      updateSaveButton();
+      showToast(STR.toast_saved);
+      return;
+    }
+    if (shared === "cancelled") return;
     const ok = await saveCanvasAsPng(canvas, filename);
     if (ok) {
       state.saved = true;
