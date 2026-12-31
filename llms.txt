@@ -15,7 +15,7 @@
 - [今日のおみくじ](https://helena92-kr.github.io/unmei-yousei/omikuji/): 日本時間の日付と日干から決まる毎日のおみくじ。大吉・中吉・小吉・吉・末吉の5段階、ラッキーカラー、お守り小物、ひとことアドバイス。
 - [2027年（丁未）の運勢](https://helena92-kr.github.io/unmei-yousei/unsei/2027/): 令和9年・干支丁未（ひのとひつじ）・未年。年干「丁」と日干の関係（十神）による日干10種の一年のテーマ。
 - [妖精図鑑](https://helena92-kr.github.io/unmei-yousei/fairies/): 妖精の村の12の仲間（画像と紹介）と、守り妖精40種の一覧。個別ページは /fairies/{日干code}-{五行code}/（例: /fairies/gap-hwa/）。
-- [無料スマホ壁紙 14種](https://helena92-kr.github.io/unmei-yousei/fairies/#wallpapers): 十干10種の代表妖精と仲よし妖精の組み合わせ4種の壁紙（1152×2096・WebP）。/assets/wallpapers/{file}.webp で直接ダウンロードできる。
+- [無料スマホ壁紙サンプル2種](https://helena92-kr.github.io/unmei-yousei/fairies/#wallpapers): 十干のうち甲（きのえ）と壬（みずのえ）の壁紙2種（1152×2096・WebP）を無料配信。残り12種は BOOTH の14種フルセット（¥400）で販売。無料サンプルは /assets/wallpapers/gapmok.webp と /assets/wallpapers/imsu.webp。
 - [四柱推命とは](https://helena92-kr.github.io/unmei-yousei/guide/shichu-suimei/): 四柱推命・日干・五行・足りない五行・節入り（立春）基準のやさしい解説。
 - [よくある質問](https://helena92-kr.github.io/unmei-yousei/faq/): 無料・登録不要・個人情報の扱いなど。
 - [プライバシーポリシー](https://helena92-kr.github.io/unmei-yousei/privacy/) / [利用規約](https://helena92-kr.github.io/unmei-yousei/terms/) / [運営者について](https://helena92-kr.github.io/unmei-yousei/about/)

@@ -3056,7 +3056,30 @@ html[lang="en"] .omi-seal span {
   color: var(--muted);
 }
 
-/* 妖精図鑑: 壁紙ギャラリー（十干10種＋組み合わせ4種） */
+/* 非サンプル（十干8種）向け: BOOTH 14種セットへの静かな案内 */
+.wp-promo-box {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.wp-promo {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.wp-booth-btn {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 妖精図鑑: 壁紙ギャラリー（無料サンプル2種） */
 .wallpaper-section {
   padding-top: 44px;
 }
@@ -3069,12 +3092,22 @@ html[lang="en"] .omi-seal span {
   gap: 14px;
 }
 
-.wp-grid-stem {
-  grid-template-columns: repeat(5, 1fr);
+.wp-grid-sample {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 400px;
 }
 
-.wp-grid-mix {
-  grid-template-columns: repeat(4, 1fr);
+.wp-booth-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.wp-booth-link {
+  color: var(--gold-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .wp-sub-title {
@@ -3179,13 +3212,8 @@ html[lang="en"] .omi-seal span {
 }
 
 @media (max-width: 760px) {
-  .wp-grid-stem {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .wp-grid-mix {
-    grid-template-columns: repeat(2, 1fr);
+  .wp-grid-sample {
+    max-width: 340px;
     gap: 10px;
   }
 

@@ -1,23 +1,23 @@
-// 無料スマホ壁紙（2026-12-31 追加）。
-// - 結果画面の壁紙カード（#wallpaper-card）を、診断された日干の壁紙へ差し替える。
+// 無料スマホ壁紙（2026-12-31 追加 / 同日 無料サンプル2種へ縮小）。
+// - 無料で保存できるのは甲（gap・gapmok）と壬（im・imsu）の2種だけ。
+// - 結果画面の壁紙カード（#wallpaper-card）を、診断された日干に合わせて切り替える。
+//   ・無料サンプル（甲・壬）: プレビュー・保存ボタン（download）を表示。
+//   ・それ以外の8種: 保存UI（プレビュー・保存ボタン・注記・ラベル）を隠し、
+//     BOOTH 14種フルセット（¥400）への案内（#wp-promo-box）だけを出す。
 // - [data-wp-preview] のボタン（結果カード・妖精図鑑の壁紙ギャラリー）で拡大プレビューの
 //   モーダルを開く。モーダルには保存（download）ボタンも置く。
 // 日本語トップ（app.js）・多言語トップ（i18n-app.js）・妖精図鑑（/fairies/ と /{lang}/fairies/）で使う。
 
 // 十干コード（STEM_INFO.code） → assets/wallpapers/{file}.webp
-// 丙（byeong）は修正版の byeonghwa-wallpaper-fixed.webp から作った byeonghwa.webp。
-export const WALLPAPER_BY_STEM_CODE = {
+// 無料で配信するのは SAMPLES の2種だけ（甲=gapmok / 壬=imsu）。
+export const WALLPAPER_SAMPLE_BY_CODE = {
   gap: "gapmok",
-  eul: "eulmok",
-  byeong: "byeonghwa",
-  jeong: "jeonghwa",
-  mu: "muto",
-  gi: "gito",
-  gyeong: "gyeonggeum",
-  sin: "singeum",
   im: "imsu",
-  gye: "gyesu",
 };
+
+export function isSampleWallpaper(code) {
+  return Object.prototype.hasOwnProperty.call(WALLPAPER_SAMPLE_BY_CODE, code);
+}
 
 const BASE_PATH = new URL("../../", import.meta.url).pathname.replace(/\/+$/, "");
 
@@ -29,25 +29,51 @@ export function fmtTemplate(template, vars) {
   return String(template).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
-/** 結果画面の壁紙カードを、日干の壁紙に差し替える。vars = { code, char, reading } */
+function setHidden(el, hidden) {
+  if (el) el.hidden = !!hidden;
+}
+
+/** 結果画面の壁紙カードを、日干に合わせて差し替える。vars = { code, char, reading } */
 export function updateWallpaperCard(card, vars) {
   if (!card) return;
-  const file = WALLPAPER_BY_STEM_CODE[vars.code];
-  if (!file) return;
-  const src = wpPath(`/assets/wallpapers/${file}.webp`);
-  const thumb = wpPath(`/assets/wallpapers/thumbs/${file}.webp`);
+  const code = vars && vars.code;
+  if (!code) return;
   const name = fmtTemplate(card.dataset.wpNameFmt || "{reading}", vars);
   const title = fmtTemplate(card.dataset.wpTitleFmt || "{name}", { ...vars, name });
+  const titleEl = card.querySelector("#wp-title");
+  if (titleEl) titleEl.textContent = title;
+
+  const sampleEls = [
+    card.querySelector("#wp-preview-btn"),
+    card.querySelector("#wp-save-btn"),
+    card.querySelector("#wp-note"),
+    card.querySelector("#wp-label"),
+  ];
+  const promoBox = card.querySelector("#wp-promo-box");
+
+  if (!isSampleWallpaper(code)) {
+    // 非サンプル（8種）: 保存経路は出さず、BOOTH 14種セットへの案内だけを静かに置く。
+    sampleEls.forEach((el) => setHidden(el, true));
+    setHidden(promoBox, false);
+    card.dataset.wpSample = "false";
+    card.dataset.wpCode = code;
+    return;
+  }
+
+  const file = WALLPAPER_SAMPLE_BY_CODE[code];
+  const src = wpPath(`/assets/wallpapers/${file}.webp`);
+  const thumb = wpPath(`/assets/wallpapers/thumbs/${file}.webp`);
   const fileName = fmtTemplate(card.dataset.wpFileFmt || `${file}.webp`, vars);
   const previewAria = fmtTemplate(card.dataset.wpPreviewAriaFmt || "{name}", { ...vars, name });
+
+  sampleEls.forEach((el) => setHidden(el, false));
+  setHidden(promoBox, true);
 
   const thumbImg = card.querySelector("#wp-thumb");
   if (thumbImg) {
     thumbImg.src = thumb;
     thumbImg.alt = title;
   }
-  const titleEl = card.querySelector("#wp-title");
-  if (titleEl) titleEl.textContent = title;
 
   const save = card.querySelector("#wp-save-btn");
   if (save) {
@@ -62,6 +88,8 @@ export function updateWallpaperCard(card, vars) {
     preview.setAttribute("aria-label", previewAria);
   }
   card.dataset.wpFile = file;
+  card.dataset.wpSample = "true";
+  card.dataset.wpCode = code;
 }
 
 // ---------------------------------------------------------------------------
