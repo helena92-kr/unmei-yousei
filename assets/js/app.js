@@ -16,6 +16,7 @@ import {
 import { shareLinks, copyText, showToast } from "./share.js";
 import { makeResultCard, saveCanvasAsPng } from "./card.js";
 import { eraYears, eraOfYear } from "./wareki.js";
+import { updateWallpaperCard } from "./wallpaper.js";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -226,6 +227,9 @@ function renderResult() {
     stemImg.src = `${BASE_PATH}/assets/remake/${stem.code}.webp`;
     stemImg.alt = stem.title;
   }
+
+  // 無料スマホ壁紙（日干の妖精の壁紙カード）
+  updateWallpaperCard($("#wallpaper-card"), { code: stem.code, char: saju.dayStem, reading: stem.kana });
 
   // 二つの姿のサムネイル
   $$("[data-variant-thumb]").forEach((thumb) => {

@@ -2960,3 +2960,307 @@ html[lang="en"] .omi-seal span {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ---------- 無料スマホ壁紙（2026-12-31） ---------- */
+
+/* 結果画面: 日干タイプカードの下の壁紙ダウンロードカード */
+.wallpaper-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 20px 22px;
+  border-radius: 24px;
+  background:
+    radial-gradient(240px 170px at 100% 0%, rgba(201, 167, 102, 0.24), transparent 72%),
+    var(--surface);
+}
+
+.wp-preview-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f2ece2;
+  box-shadow: 0 12px 22px -14px rgba(15, 34, 71, 0.5);
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+
+.wp-preview-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1152 / 2096;
+  object-fit: cover;
+}
+
+.wp-preview-zoom,
+.wp-tile-zoom {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 34, 71, 0.74);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wp-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wp-title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.wp-desc {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--dim);
+}
+
+.wp-save {
+  margin-top: auto;
+  min-height: 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.wp-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 妖精図鑑: 壁紙ギャラリー（十干10種＋組み合わせ4種） */
+.wallpaper-section {
+  padding-top: 44px;
+}
+
+.wp-grid {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.wp-grid-stem {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.wp-grid-mix {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.wp-sub-title {
+  margin: 30px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.wp-tile {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 14px 28px -20px rgba(15, 34, 71, 0.55);
+}
+
+.wp-tile-view {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #f2ece2;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+}
+
+.wp-tile-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1152 / 2096;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+
+.wp-tile-view:hover img {
+  transform: scale(1.03);
+}
+
+.wp-tile-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 10px;
+  text-align: center;
+}
+
+.wp-tile-name {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.wp-tile-dl {
+  display: inline-block;
+  margin-top: auto;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c481, #c9a766);
+  color: #3a2a05;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  box-shadow: 0 10px 20px -14px rgba(201, 167, 102, 0.9);
+}
+
+/* 拡大プレビューのモーダル（.lightbox を流用） */
+.wp-modal .lightbox-stage img {
+  max-height: 56vh;
+  border-radius: 18px;
+}
+
+.wp-modal-actions {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 420px;
+  margin: 14px auto 0;
+  display: grid;
+  gap: 8px;
+}
+
+.wp-modal-save {
+  text-decoration: none;
+}
+
+.wp-modal-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #c9d8ee;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .wp-grid-stem {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .wp-grid-mix {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .wp-tile-name {
+    font-size: 12px;
+  }
+
+  .wp-sub-title {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wallpaper-card {
+    align-items: center;
+    padding: 16px;
+    gap: 12px;
+    border-radius: 22px;
+  }
+
+  .wp-preview-btn {
+    width: 64px;
+    border-radius: 13px;
+  }
+
+  .wp-title {
+    font-size: 16px;
+  }
+
+  .wp-desc {
+    font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+
+  .wp-save {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    border-radius: 13px;
+  }
+
+  .wp-note {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wallpaper-card {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .wp-preview-btn {
+    width: 52px;
+  }
+
+  .wp-save {
+    padding: 10px 8px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 340px) {
+  .wp-preview-btn {
+    width: 44px;
+    border-radius: 10px;
+  }
+
+  .wp-preview-zoom {
+    font-size: 9px;
+    padding: 1px 5px;
+    bottom: 4px;
+  }
+
+  .wp-save {
+    padding: 9px 4px;
+    font-size: 11.5px;
+  }
+}

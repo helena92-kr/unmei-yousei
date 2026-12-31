@@ -13,6 +13,7 @@ import {
 } from "./i18n-common.js";
 import { shareLinks, copyText, showToast } from "./share.js";
 import { makeResultCardI18n, saveCanvasAsPng } from "./i18n-card.js";
+import { updateWallpaperCard } from "./wallpaper.js";
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -181,6 +182,8 @@ function renderResult() {
     stemImg.src = sitePath(`/assets/remake/${stem.code}.webp`);
     stemImg.alt = stem.title;
   }
+  // 無料スマホ壁紙（日干の妖精の壁紙カード）
+  updateWallpaperCard($("#wallpaper-card"), { code: stem.code, char: stem.char, reading: stem.reading });
   if (dateLabel) {
     $("#result-wareki").textContent = dateLabel;
     $("#result-lead-rest").textContent = STR.result_lead_rest;
